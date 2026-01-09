@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decap test</title>
+</head>
+<body>
+    <section id="hero">
+  <h1 id="title"></h1>
+  <h2 id="subtitle"></h2>
+  <div id="content"></div>
+  <a id="btn" href="#">Button</a>
+  <img id="heroImg" />
+</section>
+
+<script>
+fetch('/content/home/home.md')
+  .then(res => res.text())
+  .then(text => {
+    const data = text.match(/---([\s\S]*?)---/)[1];
+    const body = text.split('---')[2];
+
+    const get = key =>
+      (data.match(new RegExp(key + ': (.*)')) || [,''])[1];
+
+    document.getElementById('title').innerText = get('title');
+    document.getElementById('subtitle').innerText = get('subtitle');
+    document.getElementById('btn').innerText = get('hero_button_text');
+    document.getElementById('btn').href = get('hero_button_link');
+    document.getElementById('heroImg').src = get('hero_image');
+    document.getElementById('content').innerHTML = body;
+  });
+</script>
+
+</body>
+</html>

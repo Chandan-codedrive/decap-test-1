@@ -1,0 +1,21 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "assets/images/uploads"
+public_folder: "/assets/images/uploads"
+
+collections:
+  - name: "home"
+    label: "Homepage"
+    files:
+      - name: "homepage"
+        label: "Homepage Content"
+        file: "content/home/home.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Subtitle", name: "subtitle", widget: "string" }
+          - { label: "Hero Text", name: "body", widget: "markdown" }
+          - { label: "Button Text", name: "hero_button_text", widget: "string" }
+          - { label: "Button Link", name: "hero_button_link", widget: "string" }
+          - { label: "Hero Image", name: "hero_image", widget: "image" }
